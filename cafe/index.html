@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Un café ?</title>
+<style>
+  :root{--ciel1:#07112b;--ciel2:#1a2a5e;--or:#f3d08a;--trait:#f4e9d2}
+  html,body{margin:0;height:100%;overflow:hidden}
+  body{background:linear-gradient(180deg,var(--ciel1) 0%,var(--ciel2) 75%,#2c3f7a 100%);color:#fff;font-family:Georgia,"Times New Roman",serif}
+  canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
+  main{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;padding:11vh 16px 0;text-align:center}
+  h1{margin:0;font-weight:400;font-style:italic;font-size:clamp(2.6rem,13vw,5rem);color:var(--or);text-shadow:0 0 18px rgba(243,208,138,.45);opacity:0;animation:apparait 2s .3s ease-out forwards}
+  .drapeau{display:flex;width:54px;height:4px;margin:12px auto 16px;opacity:0;animation:apparait 1.5s 1s forwards}
+  .drapeau i{flex:1}
+  p{margin:0 0 .6em;max-width:28ch;font-size:clamp(1.1rem,5vw,1.55rem);line-height:1.5;opacity:0;animation:apparait 2s 1.6s forwards;text-shadow:0 1px 8px rgba(7,17,43,.9)}
+  #sig{font-style:italic;animation-delay:2.6s}
+  @keyframes apparait{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+  #scene{position:fixed;left:50%;bottom:0;transform:translateX(-50%);width:min(100%,760px);height:auto;max-height:50vh;z-index:0}
+  #scene *{fill:none;stroke:var(--trait);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  #scene .fin{stroke-width:1.2;opacity:.45}
+  #scene .dessin{stroke-dasharray:1;stroke-dashoffset:1;animation:trace 2.4s ease-in-out forwards}
+  #scene .d2{animation-delay:.6s}
+  #scene .d3{animation-delay:1.2s}
+  #scene .enseigne{fill:var(--trait);stroke:none;font:italic 15px Georgia,serif;letter-spacing:.35em;opacity:0;animation:apparait 1.5s 2s forwards}
+  #scene .lampe{fill:var(--or);stroke:none;animation:brille 1.8s ease-in-out infinite alternate}
+  #scene .vapeur{stroke-width:1.5;opacity:0;animation:vapeur 3s ease-in-out infinite}
+  #scene .v2{animation-delay:1.5s}
+  @keyframes trace{to{stroke-dashoffset:0}}
+  @keyframes brille{from{opacity:.4}to{opacity:1}}
+  @keyframes vapeur{0%{opacity:0;transform:translateY(4px)}40%{opacity:.8}100%{opacity:0;transform:translateY(-10px)}}
+  @media (prefers-reduced-motion:reduce){*{animation:none!important;opacity:1!important;stroke-dashoffset:0!important}}
+</style>
+</head>
+<body>
+<canvas id="neige"></canvas>
+
+<main>
+  <h1>Un café&nbsp;?</h1>
+  <div class="drapeau" aria-hidden="true"><i style="background:#0055a4"></i><i style="background:#fff"></i><i style="background:#ef4135"></i></div>
+  <p>Un petit café avant la fin de l’année, pour papoter en français&nbsp;? C’est moi qui invite&nbsp;!</p>
+  <p id="sig">— Felinto</p>
+</main>
+
+<svg id="scene" viewBox="0 0 400 300" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
+  <!-- store / auvent -->
+  <path class="dessin" pathLength="1" d="M10 22 H390"/>
+  <path class="dessin" pathLength="1" d="M10 22 V46 Q22.5 58 35 46 Q47.5 58 60 46 Q72.5 58 85 46 Q97.5 58 110 46 Q122.5 58 135 46 Q147.5 58 160 46 Q172.5 58 185 46 Q197.5 58 210 46 Q222.5 58 235 46 Q247.5 58 260 46 Q272.5 58 285 46 Q297.5 58 310 46 Q322.5 58 335 46 Q347.5 58 360 46 Q372.5 58 390 46 V22"/>
+  <path class="fin" d="M35 22V46M60 22V46M85 22V46M110 22V46M135 22V46M160 22V46M185 22V46M210 22V46M235 22V46M260 22V46M285 22V46M310 22V46M335 22V46M360 22V46"/>
+  <text class="enseigne" x="200" y="84" text-anchor="middle">CAFÉ</text>
+  <!-- vitrine -->
+  <rect class="fin" x="62" y="96" width="276" height="88" rx="3"/>
+  <path class="fin" d="M200 96V184"/>
+
+  <!-- lampadaire -->
+  <path class="dessin d2" pathLength="1" d="M28 278 V108 M18 108 H38 L34 92 H22 Z"/>
+  <circle class="lampe" cx="28" cy="101" r="4"/>
+
+  <!-- table bistrot -->
+  <ellipse class="dessin" pathLength="1" cx="200" cy="192" rx="52" ry="7"/>
+  <path class="dessin" pathLength="1" d="M200 199 V268 M180 274 Q200 264 220 274"/>
+
+  <!-- tasses -->
+  <g class="dessin d3">
+    <path pathLength="1" d="M176 177 H190 V181 Q190 187 183 187 Q176 187 176 181 Z"/>
+    <path pathLength="1" d="M190 179 Q195 180 190 184"/>
+    <path pathLength="1" d="M172 189 H194"/>
+    <path pathLength="1" d="M210 177 H224 V181 Q224 187 217 187 Q210 187 210 181 Z"/>
+    <path pathLength="1" d="M210 179 Q205 180 210 184"/>
+    <path pathLength="1" d="M206 189 H228"/>
+  </g>
+  <path class="vapeur" d="M181 172 q-4 -5 0 -10 q4 -5 0 -10"/>
+  <path class="vapeur v2" d="M219 172 q-4 -5 0 -10 q4 -5 0 -10"/>
+
+  <!-- personne à gauche -->
+  <g class="dessin d2">
+    <path pathLength="1" d="M98 212 V152 Q98 140 109 140 Q120 140 120 152"/>
+    <path pathLength="1" d="M96 214 H142 M102 214 L96 276 M138 214 L144 276"/>
+    <circle pathLength="1" cx="128" cy="108" r="13"/>
+    <path pathLength="1" d="M127 122 Q116 160 122 211"/>
+    <path pathLength="1" d="M131 136 Q150 168 174 184"/>
+    <path pathLength="1" d="M122 211 H164 L166 272 H176"/>
+  </g>
+
+  <!-- personne à droite, avec béret -->
+  <g class="dessin d2" transform="translate(400 0) scale(-1 1)">
+    <path pathLength="1" d="M98 212 V152 Q98 140 109 140 Q120 140 120 152"/>
+    <path pathLength="1" d="M96 214 H142 M102 214 L96 276 M138 214 L144 276"/>
+    <circle pathLength="1" cx="128" cy="108" r="13"/>
+    <path pathLength="1" d="M113 99 Q126 86 143 97 Q130 101 113 99 Z M128 90 V86"/>
+    <path pathLength="1" d="M127 122 Q116 160 122 211"/>
+    <path pathLength="1" d="M131 136 Q150 168 174 184"/>
+    <path pathLength="1" d="M122 211 H164 L166 272 H176"/>
+  </g>
+
+  <!-- trottoir -->
+  <path class="dessin" pathLength="1" d="M0 280 H400"/>
+  <path class="fin" d="M20 290 H60 M100 290 H150 M190 290 H240 M280 290 H330 M360 290 H395"/>
+</svg>
+
+<script>
+(() => {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const c = document.getElementById('neige'), x = c.getContext('2d');
+  let W, H, flocons = [];
+  const taille = () => {
+    const r = devicePixelRatio || 1;
+    W = innerWidth; H = innerHeight;
+    c.width = W * r; c.height = H * r; x.setTransform(r, 0, 0, r, 0, 0);
+    flocons = Array.from({length: Math.round(W * H / 9000)}, () => ({
+      x: Math.random() * W, y: Math.random() * H,
+      r: Math.random() * 1.8 + .5, v: Math.random() * .5 + .25, o: Math.random() * 6.28
+    }));
+  };
+  const pas = () => {
+    x.clearRect(0, 0, W, H); x.fillStyle = 'rgba(255,255,255,.75)';
+    for (const f of flocons) {
+      f.y += f.v; f.o += .01; f.x += Math.sin(f.o) * .3;
+      if (f.y > H) { f.y = -5; f.x = Math.random() * W; }
+      x.beginPath(); x.arc(f.x, f.y, f.r, 0, 6.28); x.fill();
+    }
+    requestAnimationFrame(pas);
+  };
+  addEventListener('resize', taille); taille(); pas();
+})();
+</script>
+</body>
+</html>
