@@ -17,10 +17,11 @@
   p{margin:0 0 .6em;max-width:28ch;font-size:clamp(1.1rem,5vw,1.55rem);line-height:1.5;opacity:0;animation:apparait 2s 1.6s forwards;text-shadow:0 1px 8px rgba(7,17,43,.9)}
   #ola{font-style:italic;font-size:clamp(1.2rem,5.5vw,1.7rem);animation-delay:1.3s}
   #sig{font-style:italic;animation-delay:2.6s}
-  #cta{margin:.6em 0 .3em;font-size:clamp(1rem,4.3vw,1.25rem);opacity:0;animation:apparait 2s 3.2s forwards}
-  #reps{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:.2em;opacity:0;animation:apparait 2s 3.4s forwards}
-  .rep{display:inline-block;padding:.7em 1.4em;border-radius:999px;background:var(--or);color:#14213d;font:italic 1.15rem Georgia,serif;text-decoration:none;box-shadow:0 4px 18px rgba(243,208,138,.35)}
-  .rep.alt{background:transparent;color:var(--or);border:1.5px solid var(--or);box-shadow:none;padding:calc(.7em - 1.5px) calc(1.4em - 1.5px)}
+  #cta{margin:.2em auto .5em;font-size:clamp(1rem,4.3vw,1.25rem);opacity:0;animation:apparait 2s 3.2s forwards}
+  #resp{position:relative;z-index:2;flex:none;text-align:center;padding:4px 16px max(16px,env(safe-area-inset-bottom))}
+  #reps{display:flex;flex-wrap:nowrap;justify-content:center;gap:8px;margin:0 auto;max-width:460px;opacity:0;animation:apparait 2s 3.4s forwards}
+  .rep{flex:0 1 auto;white-space:nowrap;box-sizing:border-box;display:flex;align-items:center;justify-content:center;line-height:1.25;padding:.6em 1em;border-radius:999px;background:var(--or);color:#14213d;font:italic clamp(.78rem,3.3vw,.98rem) Georgia,serif;text-decoration:none;box-shadow:0 4px 18px rgba(243,208,138,.35)}
+  .rep.alt{background:transparent;color:var(--or);border:1.5px solid var(--or);box-shadow:none;padding:calc(.6em - 1.5px) calc(1em - 1.5px)}
   .rep:active{transform:scale(.97)}
   @keyframes apparait{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 
@@ -54,14 +55,9 @@
   <p id="ola">Coucou Naiara&nbsp;!</p>
   <p>Et si on prenait un petit café pour fêter la fin de l’année et papoter un peu&nbsp;? C’est moi qui invite&nbsp;!</p>
   <p id="sig">— Felinto</p>
-  <p id="cta">Alors, ça te dit&nbsp;?</p>
-  <div id="reps">
-    <a class="rep" href="https://wa.me/5543991018243?text=Oui%2C%20avec%20plaisir%20!%20%E2%98%95">Oui, avec plaisir&nbsp;! ☕</a>
-    <a class="rep alt" href="https://wa.me/5543991018243?text=Merci%20beaucoup%20pour%20l%E2%80%99invitation%20%21%20Une%20autre%20fois%2C%20peut-%C3%AAtre%20%F0%9F%99%82">Une autre fois, peut-être 🙂</a>
-  </div>
 </main>
 
-<svg id="scene" viewBox="0 0 400 300" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
+<svg id="scene" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
   <!-- store / auvent -->
   <path class="dessin" pathLength="1" d="M10 22 H390"/>
   <path class="dessin" pathLength="1" d="M10 22 V46 Q22.5 58 35 46 Q47.5 58 60 46 Q72.5 58 85 46 Q97.5 58 110 46 Q122.5 58 135 46 Q147.5 58 160 46 Q172.5 58 185 46 Q197.5 58 210 46 Q222.5 58 235 46 Q247.5 58 260 46 Q272.5 58 285 46 Q297.5 58 310 46 Q322.5 58 335 46 Q347.5 58 360 46 Q372.5 58 390 46 V22"/>
@@ -131,6 +127,14 @@
   <path class="dessin" pathLength="1" d="M0 280 H400"/>
   <path class="fin" d="M20 290 H60 M100 290 H150 M190 290 H240 M280 290 H330 M360 290 H395"/>
 </svg>
+
+<div id="resp">
+  <p id="cta">Alors, ça te dit&nbsp;?</p>
+  <div id="reps">
+    <a class="rep" href="https://wa.me/5543991018243?text=Oui%2C%20avec%20plaisir%20!%20%E2%98%95">Oui, avec plaisir&nbsp;! ☕</a>
+    <a class="rep alt" href="https://wa.me/5543991018243?text=Merci%20beaucoup%20pour%20l%E2%80%99invitation%20%21%20Une%20autre%20fois%2C%20peut-%C3%AAtre%20%F0%9F%99%82">Une autre fois, peut-être 🙂</a>
+  </div>
+</div>
 
 <script>
 (() => {
