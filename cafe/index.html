@@ -15,6 +15,9 @@
   .drapeau i{flex:1}
   p{margin:0 0 .6em;max-width:28ch;font-size:clamp(1.1rem,5vw,1.55rem);line-height:1.5;opacity:0;animation:apparait 2s 1.6s forwards;text-shadow:0 1px 8px rgba(7,17,43,.9)}
   #sig{font-style:italic;animation-delay:2.6s}
+  #cta{margin:.6em 0 .3em;font-size:clamp(1rem,4.3vw,1.25rem);opacity:0;animation:apparait 2s 3.2s forwards}
+  #rep{margin-top:.2em;display:inline-block;padding:.7em 1.4em;border-radius:999px;background:var(--or);color:#14213d;font:italic 1.15rem Georgia,serif;text-decoration:none;box-shadow:0 4px 18px rgba(243,208,138,.35);opacity:0;animation:apparait 2s 3.4s forwards}
+  #rep:active{transform:scale(.97)}
   @keyframes apparait{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 
   #scene{position:fixed;left:50%;bottom:0;transform:translateX(-50%);width:min(100%,760px);height:auto;max-height:50vh;z-index:0}
@@ -45,6 +48,8 @@
   <div class="drapeau" aria-hidden="true"><i style="background:#0055a4"></i><i style="background:#fff"></i><i style="background:#ef4135"></i></div>
   <p>Un petit café avant la fin de l’année, pour papoter en français&nbsp;? C’est moi qui invite&nbsp;!</p>
   <p id="sig">— Felinto</p>
+  <p id="cta">Alors, ça te dit&nbsp;?</p>
+  <a id="rep" href="https://wa.me/5543991018243?text=Oui%2C%20avec%20plaisir%20!%20%E2%98%95">Oui, avec plaisir&nbsp;! ☕</a>
 </main>
 
 <svg id="scene" viewBox="0 0 400 300" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
