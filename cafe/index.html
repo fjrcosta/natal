@@ -10,7 +10,7 @@
   body{height:100vh;height:100dvh;display:flex;flex-direction:column}
   body{background:linear-gradient(180deg,var(--ciel1) 0%,var(--ciel2) 75%,#2c3f7a 100%);color:#fff;font-family:Georgia,"Times New Roman",serif}
   canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
-  main{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;padding:7vh 16px 0;text-align:center}
+  main{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;padding:5vh 16px 0;text-align:center}
   h1{margin:0;font-weight:400;font-style:italic;font-size:clamp(2.6rem,13vw,5rem);color:var(--or);text-shadow:0 0 18px rgba(243,208,138,.45);opacity:0;animation:apparait 2s .3s ease-out forwards}
   .drapeau{display:flex;width:54px;height:4px;margin:12px auto 16px;opacity:0;animation:apparait 1.5s 1s forwards}
   .drapeau i{flex:1}
@@ -18,11 +18,13 @@
   #ola{font-style:italic;font-size:clamp(1.2rem,5.5vw,1.7rem);animation-delay:1.3s}
   #sig{font-style:italic;animation-delay:2.6s}
   #cta{margin:.6em 0 .3em;font-size:clamp(1rem,4.3vw,1.25rem);opacity:0;animation:apparait 2s 3.2s forwards}
-  #rep{margin-top:.2em;display:inline-block;padding:.7em 1.4em;border-radius:999px;background:var(--or);color:#14213d;font:italic 1.15rem Georgia,serif;text-decoration:none;box-shadow:0 4px 18px rgba(243,208,138,.35);opacity:0;animation:apparait 2s 3.4s forwards}
-  #rep:active{transform:scale(.97)}
+  #reps{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:.2em;opacity:0;animation:apparait 2s 3.4s forwards}
+  .rep{display:inline-block;padding:.7em 1.4em;border-radius:999px;background:var(--or);color:#14213d;font:italic 1.15rem Georgia,serif;text-decoration:none;box-shadow:0 4px 18px rgba(243,208,138,.35)}
+  .rep.alt{background:transparent;color:var(--or);border:1.5px solid var(--or);box-shadow:none;padding:calc(.7em - 1.5px) calc(1.4em - 1.5px)}
+  .rep:active{transform:scale(.97)}
   @keyframes apparait{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 
-  #scene{position:relative;display:block;flex:1 1 0;min-height:230px;margin:16px auto 0;width:min(100%,760px);z-index:0}
+  #scene{position:relative;display:block;flex:1 1 0;min-height:170px;margin:12px auto 0;width:min(100%,760px);z-index:0}
   main{flex:none}
   #scene *{fill:none;stroke:var(--trait);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
   #scene .fin{stroke-width:1.2;opacity:.45}
@@ -53,7 +55,10 @@
   <p>Et si on prenait un petit café pour fêter la fin de l’année et papoter un peu&nbsp;? C’est moi qui invite&nbsp;!</p>
   <p id="sig">— Felinto</p>
   <p id="cta">Alors, ça te dit&nbsp;?</p>
-  <a id="rep" href="https://wa.me/5543991018243?text=Oui%2C%20avec%20plaisir%20!%20%E2%98%95">Oui, avec plaisir&nbsp;! ☕</a>
+  <div id="reps">
+    <a class="rep" href="https://wa.me/5543991018243?text=Oui%2C%20avec%20plaisir%20!%20%E2%98%95">Oui, avec plaisir&nbsp;! ☕</a>
+    <a class="rep alt" href="https://wa.me/5543991018243?text=Merci%20beaucoup%20pour%20l%E2%80%99invitation%20%21%20Une%20autre%20fois%2C%20peut-%C3%AAtre%20%F0%9F%99%82">Une autre fois, peut-être 🙂</a>
+  </div>
 </main>
 
 <svg id="scene" viewBox="0 0 400 300" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
