@@ -9,7 +9,7 @@
   html,body{margin:0;height:100%;overflow:hidden}
   body{background:linear-gradient(180deg,var(--ciel1) 0%,var(--ciel2) 70%,#2c3f7a 100%);color:var(--neige);font-family:Georgia,"Times New Roman",serif}
   canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
-  #lune{position:fixed;top:56vh;left:10vw;width:min(15vw,80px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fffbe8,#e8dfc0 60%,#cfc39c);box-shadow:0 0 40px 10px rgba(255,245,210,.25)}
+  #lune{position:fixed;bottom:calc(max(22vh,130px) + 3vh);left:8vw;width:min(15vw,80px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fffbe8,#e8dfc0 60%,#cfc39c);box-shadow:0 0 40px 10px rgba(255,245,210,.25)}
   .guirlande{position:fixed;top:0;left:0;width:100%;height:70px}
   .guirlande path{fill:none;stroke:#0e3b24;stroke-width:3}
   .guirlande circle{animation:brille 1.6s ease-in-out infinite alternate}
@@ -23,7 +23,8 @@
   h1{margin:0;font-weight:400;font-style:italic;font-size:clamp(2.6rem,13vw,5.5rem);color:var(--or);text-shadow:0 0 18px rgba(243,208,138,.45);opacity:0;animation:apparait 2.2s .4s ease-out forwards}
   .drapeau{display:flex;gap:0;width:54px;height:4px;margin:14px auto 18px;opacity:0;animation:apparait 1.5s 1.4s forwards}
   .drapeau i{flex:1}
-  #msg,#voeux{margin:0 0 .8em;max-width:30ch;text-shadow:0 1px 8px rgba(7,17,43,.9);font-size:clamp(1.1rem,5vw,1.6rem);line-height:1.5;opacity:0;animation:apparait 2s 2s forwards}
+  #ola,#msg,#voeux{margin:0 0 .8em;max-width:30ch;text-shadow:0 1px 8px rgba(7,17,43,.9);font-size:clamp(1.1rem,5vw,1.6rem);line-height:1.5;opacity:0;animation:apparait 2s 2s forwards}
+  #ola{font-style:italic;font-size:clamp(1.2rem,5.5vw,1.7rem);opacity:0;animation:apparait 2s 1.8s forwards}
   #voeux{color:var(--or);font-style:italic;animation-delay:3.2s}
   #sig{margin:.2em 0 0;font-size:clamp(1.1rem,5vw,1.5rem);font-style:italic;opacity:0;animation:apparait 2s 4.2s forwards;text-shadow:0 1px 8px rgba(7,17,43,.9)}
   @keyframes apparait{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
@@ -75,6 +76,7 @@
 <main>
   <h1>Joyeux Noël</h1>
   <div class="drapeau" aria-hidden="true"><i style="background:#0055a4"></i><i style="background:#fff"></i><i style="background:#ef4135"></i></div>
+  <p id="ola">Chère Naiara,</p>
   <p id="msg">Ce petit cadeau, c’est pour te dire merci pour toute la joie, la bonne humeur et l’énergie que tu as mises dans nos cours cette année.</p>
   <p id="voeux">Je te souhaite un très joyeux Noël et une belle année 2027&nbsp;!</p>
   <p id="sig">— Felinto</p>
